@@ -375,8 +375,9 @@ def fit(config:TrainConfig = TrainConfig()):
     # Loss
     loss_func = LossFunc(use_l1=config.use_l1, lamda=config.lamda, delta=config.delta).to(device)
 
+    lamda_eff = config.lamda if config.use_l1 else config.lamda/config.delta # Just see the Effective Reconstruction Loss in Training Loops. ie. effective_reconstruction_loss = lamda_eff * reconstruction_loss
+    # Dividing by delta directly here, because LossFunc will raise error if delta = None.
 
-    
     val_metrics = {} # Just a initialization.
 
     # Training/Validating Metric History
@@ -448,7 +449,7 @@ def fit(config:TrainConfig = TrainConfig()):
             f"Train | "
             f"G: {train_metrics['generator_loss']:.6f} | "
             f"D: {train_metrics['discriminator_loss']:.6f} | "
-            f"Recon: {train_metrics['rec_loss']:.6f} | "
+            f"Recon: {lamda_eff*train_metrics['rec_loss']:.6f} | "
             f"MAE: {train_metrics['mae']:.6f} | "
             f"E76: {train_metrics['delta_e76']:.6f} | "
             )
@@ -541,7 +542,7 @@ if __name__ == "__main__":
 
         lamda = 10.0, # 10x less than Pix2Pix's lambda
         use_l1 = False,
-        delta = 2, # Considered delta values = (2, 4, 6)
+        delta = 2/128, # Considered delta values = (2, 4, 6)/128, Why divide by 128? Because Suppose delta = 2, but thats in Lab units for conversion/normalization we divide by 128
 
         n_workers = 16,
         pin_memory = True, 

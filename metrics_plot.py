@@ -9,7 +9,8 @@ PATH       = "logs/checkpoint.pth"
 VAL_EVERY  = 10      # validation stride (epochs)
 EMA_ALPHA  = 0.1     # smoothing strength: lower = smoother
 SAVE_PATH  = "metrics.png"
-LAMBDA = 10
+DELTA = 2/128
+LAMBDA = 10 if DELTA is None else 10/DELTA
 
 C = {  # Okabe–Ito palette (colourblind-safe)
     "train": "#0072B2", "val": "#E69F00", "gen": "#0072B2",

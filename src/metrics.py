@@ -307,7 +307,7 @@ class LossFunc(nn.Module):
         super().__init__()
 
         self.use_l1 = use_l1
-        self.lamda = lamda if use_l1 else lamda/delta # Adjusting Lamda for Huber Loss
+        self.lamda = lamda if use_l1 else lamda/delta # Adjusting Lamda for Huber Loss, ie. lamda_effective = lamda/delta
         self.delta = delta
 
         # Huber loss requires a valid positive delta. It is only relevant when L1 reconstruction is disabled.
