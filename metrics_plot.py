@@ -45,6 +45,7 @@ train_mae = np.asarray(h["train_mae"], dtype=float)
 train_de  = np.asarray(h["train_delta_e76"], dtype=float)
 val_mae   = np.asarray(h["val_lab_mae"], dtype=float)
 val_de    = np.asarray(h["val_delta_e76"], dtype=float)
+val_de00 = np.asarray(h["val_delta_e00"], dtype=float)
 
 x_train = np.arange(len(G_loss))
 x_val   = VAL_EVERY * np.arange(len(val_mae))
@@ -92,7 +93,8 @@ ax_mae.set(title="Mean Absolute Error (Lab)", ylabel="MAE")
 
 plot_smooth(ax_de, x_train, train_de, C["train"], "Train ΔE76")
 plot_val(ax_de, x_val, val_de, C["val"], "Val ΔE76")
-ax_de.set(title="Colour Difference ΔE76", ylabel="ΔE76")
+plot_val(ax_de, x_val, val_de00, C["adv"], "Val ΔE00")
+ax_de.set(title="Colour Difference", ylabel="ΔE76")
 
 for ax in (ax_mae, ax_de):
     ax.xaxis.set_major_locator(MultipleLocator(10))
