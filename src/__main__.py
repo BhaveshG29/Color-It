@@ -542,7 +542,7 @@ if __name__ == "__main__":
 
         lamda = 10.0, # 10x less than Pix2Pix's lambda
         use_l1 = True,
-        delta = None, # Consider delta values = (2, 4)/128, Why divide by 128? Because Suppose delta = 2, but thats in Lab units but images are normalized, thus we also normalization delta and divide by 128.
+        delta = None, # Consider delta values = (1, 2, 4)/128, Why divide by 128? Because Suppose delta = 2, but thats in Lab units but images are normalized, thus we also normalization delta and divide by 128.
 
         n_workers = 16,
         pin_memory = True, 

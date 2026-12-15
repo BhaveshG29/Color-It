@@ -15,7 +15,7 @@ PATH       = "logs/checkpoint.pth"
 VAL_EVERY  = 10      # validation stride (epochs)
 EMA_ALPHA  = 0.1     # smoothing strength: lower = smoother
 SAVE_PATH  = "metrics.png"
-DELTA = None # 4/128
+DELTA = None # Same delta vals (1, 2, 4)/128.
 LAMBDA = 10 if DELTA is None else 10/DELTA
 
 C = {  # Okabe–Ito palette (colourblind-safe)
