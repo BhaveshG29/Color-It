@@ -285,7 +285,7 @@ class TrainConfig:
     val_every:int = 10
     save_every:int = 20
     seed:int = 42
-    split_ratio:tuple[float, float, float] = (0.9, 0.05, 0.15)
+    split_ratio:tuple[float, float, float] = (0.8, 0.05, 0.15)
 
     # Optimizer
     lr:float = 2e-4 # As per DCGAN Paper
