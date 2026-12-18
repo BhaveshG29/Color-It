@@ -147,7 +147,8 @@ All channels are normalized: $L/100$ and $ab/128$.
 
 The target keeps $L_{gray}$ rather than the original image's $L$, because the generator never predicts $L$. Thus, the discriminator could have easily differentiate between the two images using only the L channel. This implementation does not cause much difference when rebuilding the image.
 
-> [!WARNING] The sRGB ↔ linear-RGB conversion in `colorimetry_lib.py` uses $\gamma = 1.09$ instead of the usual 2.2 or 2.4. All Lab values, and therefore all Lab-space metrics, follow from this choice. See the [paper](https://github.com/BhaveshG29/Color-It/blob/main/report.pdf) for the reasoning.
+> [!WARNING]
+> The sRGB ↔ linear-RGB conversion in `colorimetry_lib.py` uses $\gamma = 1.09$ instead of the usual 2.2 or 2.4. All Lab values, and therefore all Lab-space metrics, follow from this choice. See the [paper](https://github.com/BhaveshG29/Color-It/blob/main/report.pdf) for the reasoning.
 
 ## Model Architecture
 
