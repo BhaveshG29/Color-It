@@ -85,33 +85,9 @@ The models never see RGB. Everything happens in CIELAB ($Lab$), for three reason
 ### Conventions
 - **Working space:** Standard RGB (sRGB), its the standard space of 8-bit images on the web and on consumer displays.
 - **Reference white:** D65 $(X_r, Y_r, Z_r) = (0.95047, 1.0, 1.08883)$, the white point of sRGB.
-- **Constants:** $\epsilon = 216/24389$, $\kappa = 24389/27$ (the exact values the CIE standard intends). Matrices and constants follow [Bruce Lindbloom](http://www.brucelindbloom.com/).
+- **Constants:** $\epsilon = 216/24389$, $\kappa = 24389/27$ (the exact values the CIE standard intends).
+- Constants follow [Bruce Lindbloom](http://www.brucelindbloom.com/).
 
-### Conversion: sRGB → linear RGB → XYZ → Lab
-
-**1. sRGB → linear RGB** (undo the gamma companding; $V \in \lbrace R, G, B \rbrace$ companded, $v \in \lbrace r, g, b \rbrace$ linear):
-$$
-v = \begin{cases} V / 12.92, & V \le 0.04045 \\ \left(\dfrac{V + 0.055}{1.055}\right)^{\gamma}, & \text{otherwise} \end{cases}
-$$
-
-**2. Linear RGB → XYZ** (sRGB, D65):
-$$
-\begin{bmatrix} X \\ Y \\ Z \end{bmatrix} =
-\begin{bmatrix} 0.4124564 & 0.3575761 & 0.1804375 \\ 0.2126729 & 0.7151522 & 0.0721750 \\ 0.0193339 & 0.1191920 & 0.9503041 \end{bmatrix}
-\begin{bmatrix} r \\ g \\ b \end{bmatrix}
-$$
-
-**3. XYZ → Lab**, with $x_r = X/X_r$, $y_r = Y/Y_r$, $z_r = Z/Z_r$:
-
-$$
-f(t) = \begin{cases} t^{1/3}, & t > \epsilon \\ \dfrac{\kappa t + 16}{116}, & \text{otherwise} \end{cases}
-\qquad
-L = 116 f(y_r) - 16, \quad a = 500\big(f(x_r) - f(y_r)\big), \quad b = 200\big(f(y_r) - f(z_r)\big)
-$$
-
-The inverse path (Lab → XYZ → linear RGB → sRGB) uses the inverse of each step and is how generated images are turned back into RGB.
-
-**Grayscale:** $\text{Gray} = 0.2126R + 0.7152G + 0.0722B$, applied to sRGB values. This formula is specific to sRGB.
 
 ## Data Pipeline
 
@@ -184,21 +160,24 @@ Convolutional discriminator, 4.32M parameters, input $[L, ab]$ (3 channels).
 ### Objective
 
 **Discriminator Objective:**
-$$
-\mathcal{L}_D = \tfrac12\,\mathbb{E}\big[(D(x_{real}) - 1)^2\big] + \tfrac12\,\mathbb{E}\big[D(x_{fake})^2\big]
-$$
-**Generator Objective:**
-$$
-\mathcal{L}_G = \tfrac12\,\mathbb{E}\big[(D(x_{fake}) - 1)^2\big] + \lambda_{eff}\,\mathcal{L}_{rec}(\hat{ab}, ab_{rgb})
-$$
 
-$\mathcal{L}_{rec}$ is L1 or Huber with threshold $\delta$, computed on the $ab$ channels only. 
+```math
+\mathcal{L}_D = \tfrac12\,\mathbb{E}\big[(D(x_{real}) - 1)^2\big] + \tfrac12\,\mathbb{E}\big[D(x_{fake})^2\big]
+```
+
+**Generator Objective:**
+
+```math
+\mathcal{L}_G = \tfrac12\,\mathbb{E}\big[(D(x_{fake}) - 1)^2\big] + \lambda_{eff}\,\mathcal{L}_{rec}(\hat{ab}, ab_{rgb})
+```
+
+$`\mathcal{L}_{rec}`$ is L1 or Huber with threshold $`\delta`$, computed on the $ab$ channels only. 
 For Huber, $\lambda_{eff} = \lambda/\delta$, so large errors get the same gradient as with L1. 
-$\delta$ is set in normalized units ($\delta_{Lab}/128$); with $\lambda = 10$ this gives $\lambda_{eff} = 1280, 640, 320$ for $\delta_{Lab} = 1, 2, 4$.
+$\delta$ is set in normalized units ($`\delta_{Lab}/128`$); with $\lambda = 10$ this gives $\lambda_{eff} = 1280, 640, 320$ for $\delta_{Lab} = 1, 2, 4$.
 
 ### Setup
 
-Adam (lr = $2\times10^{-4}$, $\beta = (0.5, 0.999)$), batch size 128, one discriminator step per generator step, gradient-norm clipping at 1.0, BF16 autocast, optional `torch.compile`.
+Adam (lr = $2\times10^{-4}$, $`\beta = (0.5, 0.999)`$), batch size 128, one discriminator step per generator step, gradient-norm clipping at 1.0, BF16 autocast, optional `torch.compile`.
 
 Run `python3 src/` from the repository root. Hyper-parameters are set in the `TrainConfig()` called at the bottom of `src/__main__.py`; STL-10 is downloaded to `dataset/` on the first run.
 
