@@ -132,7 +132,7 @@ Both networks work on normalized CIELAB and are **Spatially Independent**: they 
 
 ### Generator
 
-[Generator architecture](misc/G_architecture.png)
+![Generator architecture](misc/G_architecture.png)
 
 U-Net, 9.37M parameters, 1 input channel ($L$) → 2 output channels ($ab$).
 
@@ -145,7 +145,7 @@ U-Net, 9.37M parameters, 1 input channel ($L$) → 2 output channels ($ab$).
 
 ### Discriminator
 
-[Discriminator architecture](misc/D_architecture.png)
+![Discriminator architecture](misc/D_architecture.png)
 
 Convolutional discriminator, 4.32M parameters, input $[L, ab]$ (3 channels).
 
