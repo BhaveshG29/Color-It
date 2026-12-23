@@ -2,7 +2,7 @@
 
 ![python_shield](https://img.shields.io/badge/python-3.12%2B-blue?label=python&color=blue) ![PyTorch](https://img.shields.io/badge/pytorch-2.15%2B-blue?logo=pytorch&logoColor=red&label=PyTorch&color=red) ![GitHub License](https://img.shields.io/github/license/BhaveshG29/Color-It)
 
-[![Static Badge|120](https://img.shields.io/badge/-Weights-blue?style=flat&logo=Hugging%20Face&labelColor=grey)](https://huggingface.co/Bhavesh-G/Color-It)  |   [![Static Badge|100](https://img.shields.io/badge/-Paper-green?style=flat&logo=Overleaf&labelColor=white)](https://github.com/BhaveshG29/Color-It/blob/main/report.pdf)
+**Links**: [![Static Badge|120](https://img.shields.io/badge/-Weights-blue?style=flat&logo=Hugging%20Face&labelColor=grey)](https://huggingface.co/Bhavesh-G/Color-It)  [![Static Badge|100](https://img.shields.io/badge/-Paper-green?style=flat&logo=Overleaf&labelColor=white)](https://github.com/BhaveshG29/Color-It/blob/main/report.pdf)
 
 ---
 ## Overview
